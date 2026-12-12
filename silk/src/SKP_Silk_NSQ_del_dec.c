@@ -111,7 +111,7 @@ void SKP_Silk_NSQ_del_dec(
     const SKP_int16                 x[],                                        /* I    Prefiltered input signal            */
     SKP_int8                        q[],                                        /* O    Quantized pulse signal              */
     const SKP_int                   LSFInterpFactor_Q2,                         /* I    LSF interpolation factor in Q2      */
-    const SKP_int16                 PredCoef_Q12[ 2 * MAX_LPC_ORDER ],          /* I    Prediction coefs                    */
+    const SKP_int16                 PredCoef_Q12[ 2 ][ MAX_LPC_ORDER ],          /* I    Prediction coefs                    */
     const SKP_int16                 LTPCoef_Q14[ LTP_ORDER * NB_SUBFR ],        /* I    LT prediction coefs                 */
     const SKP_int16                 AR2_Q13[ NB_SUBFR * MAX_SHAPE_LPC_ORDER ],  /* I                                        */
     const SKP_int                   HarmShapeGain_Q14[ NB_SUBFR ],              /* I                                        */
@@ -183,7 +183,7 @@ void SKP_Silk_NSQ_del_dec(
     NSQ->sLTP_buf_idx     = psEncC->frame_length;
     subfr = 0;
     for( k = 0; k < NB_SUBFR; k++ ) {
-        A_Q12      = &PredCoef_Q12[ ( ( k >> 1 ) | ( 1 - LSF_interpolation_flag ) ) * MAX_LPC_ORDER ];
+        A_Q12      = PredCoef_Q12[ ( k >> 1 ) | ( 1 - LSF_interpolation_flag ) ];
         B_Q14      = &LTPCoef_Q14[ k * LTP_ORDER           ];
         AR_shp_Q13 = &AR2_Q13[     k * MAX_SHAPE_LPC_ORDER ];
 
